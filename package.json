@@ -1,14 +1,11 @@
 {
-  "name": "chambers-finder-cli",
-  "version": "1.2.0",
-  "description": "Barristers' chambers near any family court in England and Wales: a static web tool, its data files and a command line",
+  "name": "chambers-finder",
+  "version": "1.3.0",
+  "description": "Barristers' chambers near any family court in England and Wales: a static web tool, its data files",
   "private": true,
   "license": "MPL-2.0",
   "engines": {
     "node": ">=22"
-  },
-  "bin": {
-    "chambers-finder": "scripts/cli.mjs"
   },
   "scripts": {
     "build": "hugo --gc && node scripts/build-offline.mjs public --tools scripts/offline-tools.mjs",
