@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Chambers Finder",
   "short_name": "Chambers Finder",
-  "description": "Find barristers' chambers branches near any family court in England and Wales. Works offline once opened.",
+  "description": "Find barristers' chambers near any family court in England and Wales. Works offline once opened.",
   "lang": "en-GB",
   "dir": "ltr",
   "start_url": "/",

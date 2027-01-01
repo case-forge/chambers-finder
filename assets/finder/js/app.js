@@ -185,8 +185,8 @@ function isContacted(chambersId, branchCity) {
 function _contactedMarkInner(rec) {
   if (!rec) return "";
   const parts = [];
-  if (rec.phone) parts.push({ ts: rec.phone.ts, html: `${icon("call")} Called ${_formatContactTime(rec.phone.ts)}` });
-  if (rec.email) parts.push({ ts: rec.email.ts, html: `${icon("mail")} Emailed ${_formatContactTime(rec.email.ts)}` });
+  if (rec.phone) parts.push({ ts: rec.phone.ts, html: `${icon("call")} Number copied ${_formatContactTime(rec.phone.ts)}` });
+  if (rec.email) parts.push({ ts: rec.email.ts, html: `${icon("mail")} Email copied ${_formatContactTime(rec.email.ts)}` });
   return parts.sort((a, b) => b.ts - a.ts).map(p => `<span class="contacted-part">${p.html}</span>`).join(`<span class="contacted-dot" aria-hidden="true">·</span>`);
 }
 
@@ -494,10 +494,10 @@ async function _updateShareQr(sel, linkLength) {
     host.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
     const svg = host.querySelector("svg");
     if (svg) { svg.style.width = "100%"; svg.style.height = "auto"; svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "QR code for this share link"); }
-    note.textContent = `QR: ${qr.getModuleCount()}×${qr.getModuleCount()} · Link: ${linkLength.toLocaleString()} characters`;
+    note.textContent = '';
   } catch {
     host.innerHTML = "";
-    note.textContent = `Too long for a QR code. Link: ${linkLength.toLocaleString()} characters.`;
+    note.textContent = 'Too long for a QR code. Use the link instead.';
   }
 }
 
@@ -596,7 +596,7 @@ function _importSummaryText(parsed) {
   const s = Core.summariseImport(parsed, _currentSaved());
   const n = (count, one, many) => `${count} ${count === 1 ? one : many}`;
   const has = s.have.prefs + s.have.contacted + s.have.recents;
-  return `The link has ${_importCarriesText(parsed)}. You have ${has} saved here${s.have.notes ? `, ${n(s.have.notes, "note", "notes")} among them` : ""}.`;
+  return `The link has ${_importCarriesText(parsed)}. You already have ${n(has, "saved item", "saved items")}${s.have.notes ? `, including ${n(s.have.notes, "note", "notes")}` : ""}.`;
 }
 
 function _askImport(parsed) {
@@ -1627,7 +1627,7 @@ function renderCourt(court) {
       <div class="court-stats">
         ${courtsOnly
           ? `${nearCourtSplit.near.length} court${nearCourtSplit.near.length === 1 ? "" : "s"} within ${radiusLabel}${nearCourtSplit.far.length ? ` · ${nearCourtSplit.far.length} further away` : ""}`
-          : `${inRadius.length} chambers within ${radiusLabel}${outOfRadius.length ? ` · ${outOfRadius.length} further away` : ""}${hiddenNote}`}
+          : `${inRadius.length} ${inRadius.length === 1 ? "set" : "sets"} of chambers within ${radiusLabel}${outOfRadius.length ? ` · ${outOfRadius.length} further away` : ""}${hiddenNote}`}
       </div>
       ${courtActionsHtml}
     </div>
@@ -2080,7 +2080,7 @@ function _copyContactButtonHtml(ch, branch, via, compact = false) {
       data-contact-name="${escapeHtml(ch.name)}"
       data-contact-via="${escapeHtml(via)}"
       data-contact-value="${escapeHtml(value)}"
-      title="Copy ${escapeHtml(label.toLowerCase())}${via === "address" ? "" : " and update contacted tracking"}">
+      title="Copy ${escapeHtml(label.toLowerCase())}${via === "address" ? "" : " and mark as contacted"}">
       ${icon(iconName)}
       <span class="contact-value">${escapeHtml(value)}</span>
     </button>`;
@@ -2175,8 +2175,8 @@ function _chamberListItemHtml(row, dimmed) {
     if (rec?.phone) contactedVias.phone = true;
     if (rec?.email) contactedVias.email = true;
   });
-  if (contactedVias.phone) metaParts.push(`<span class="badge contacted">${icon("call")} Called</span>`);
-  if (contactedVias.email) metaParts.push(`<span class="badge contacted emailed">${icon("mail")} Emailed</span>`);
+  if (contactedVias.phone) metaParts.push(`<span class="badge contacted">${icon("call")} Number copied</span>`);
+  if (contactedVias.email) metaParts.push(`<span class="badge contacted emailed">${icon("mail")} Email copied</span>`);
   return `
     <div class="${itemClass}" data-id="${escapeHtml(row.chambers.id)}" data-court-item="1">
       <div class="chambers-item-main">
@@ -2399,7 +2399,7 @@ function _bindContactButtons() {
         if (!already) {
           const badge = document.createElement("span");
           badge.className = via === "email" ? "badge contacted emailed" : "badge contacted";
-          badge.innerHTML = via === "email" ? `${icon("mail")} Emailed` : `${icon("call")} Called`;
+          badge.innerHTML = via === "email" ? `${icon("mail")} Email copied` : `${icon("call")} Number copied`;
           listMeta.appendChild(badge);
         }
       }
@@ -2462,7 +2462,7 @@ function _bindPrefsActions(id, court, detailMode) {
   document.querySelector(`[data-pref-hide="${id}"]`)?.addEventListener("click", () => {
     const cp = getChamberPrefs(id);
     setChamberPrefs(id, { hidden: !cp.hidden });
-    showToast(cp.hidden ? "Chambers is now visible again" : "Chambers will now be hidden");
+    showToast(cp.hidden ? "Chambers is now visible again" : "Chambers hidden");
     _withKeptFocus(() => _rerender(id, court, detailMode));
   });
 
@@ -2513,13 +2513,13 @@ function renderContactedList() {
     if (!norm || typeof norm !== "object") return "";
     const name   = norm.phone?.chamberName || norm.email?.chamberName || ch?.name || chambersId;
     const badges = [
-      norm.phone ? `<span class="badge contacted">${icon("call")} Called</span>` : "",
-      norm.email ? `<span class="badge contacted emailed">${icon("mail")} Emailed</span>` : "",
+      norm.phone ? `<span class="badge contacted">${icon("call")} Number copied</span>` : "",
+      norm.email ? `<span class="badge contacted emailed">${icon("mail")} Email copied</span>` : "",
     ].filter(Boolean).join(" ");
 
     const timeParts = [
-      norm.phone ? `Called ${_formatContactTime(norm.phone.ts)}` : "",
-      norm.email ? `Emailed ${_formatContactTime(norm.email.ts)}` : "",
+      norm.phone ? `Number copied ${_formatContactTime(norm.phone.ts)}` : "",
+      norm.email ? `Email copied ${_formatContactTime(norm.email.ts)}` : "",
     ].filter(Boolean).join(" · ");
     return `
       <div class="browse-row" data-ch-id="${escapeHtml(chambersId)}"><a class="browse-row-open" href="${escapeHtml(_linkHref("chambers", chambersId))}">

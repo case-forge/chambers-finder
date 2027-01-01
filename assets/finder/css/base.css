@@ -14,12 +14,9 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* Without this, the empty state (short, no scrollbar) and a populated
-   search results list (tall enough to scroll) reserve different widths for
-   the scrollbar, so .shell's centred column sits a few pixels further left
-   once there are results than it does before a search. The shared home.css
-   does the same. */
-html { scrollbar-gutter: stable; }
+/* The empty state is short and a list of results scrolls, so its scroll bar would push the centred column a few pixels left. The same width
+   is given on the left while a bar is there, and nothing when there is none (the shared home.css does the same). */
+html { padding-left: calc(100vw - 100%); }
 
 input, select, textarea, button {
   font-family: inherit;
