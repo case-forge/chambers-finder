@@ -5,7 +5,7 @@
     "@type": "WebSite",
     "name": "Chambers Finder",
     "url": "{{ .Permalink }}",
-    "description": "Find barristers' chambers branches near any family court in England and Wales.",
+    "description": "Find barristers' chambers near any family court in England and Wales.",
     "inLanguage": "en-GB",
     "publisher": {
       "@type": "Organization",
@@ -19,12 +19,12 @@
   }
   </script>
 {{ end }}
-{{ define "title" }}Chambers Finder{{ end }}
-{{ define "description" }}Find barristers' chambers branches near any family court in England and Wales. Built for family law practitioners.{{ end }}
+{{ define "title" }}Chambers Finder - CaseForge{{ end }}
+{{ define "description" }}Find barristers' chambers near any family court in England and Wales. Built for family law practitioners.{{ end }}
 {{ define "ogtitle" }}Chambers Finder - CaseForge{{ end }}
 {{ define "ogtitle2" }}Chambers Finder - CaseForge{{ end }}
-{{ define "ogdescription" }}Find barristers' chambers branches near any family court in England and Wales. Built for family law practitioners.{{ end }}
-{{ define "ogdescription2" }}Find barristers' chambers branches near any family court in England and Wales. Built for family law practitioners.{{ end }}
+{{ define "ogdescription" }}Find barristers' chambers near any family court in England and Wales. Built for family law practitioners.{{ end }}
+{{ define "ogdescription2" }}Find barristers' chambers near any family court in England and Wales. Built for family law practitioners.{{ end }}
 {{ define "stylesheets" }}
 {{ $style := resources.Get "finder/css/style.css" | fingerprint }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}">
@@ -38,7 +38,7 @@
 
     <section class="hero">
     <h1>Chambers Finder</h1>
-    <p class="hero-sub">Find barristers' chambers branches near any family court in England and Wales. Built for family law practitioners.</p>
+    <p class="hero-sub">Find barristers' chambers near any family court in England and Wales. Built for family law practitioners.</p>
   </section>
 
     <div class="toolbar-card">
@@ -100,7 +100,7 @@
     <form method="dialog" class="share-form">
       <h2 id="share-modal-title">Share your saved work</h2>
       <p class="share-intro">
-        The link carries what you tick, in the part of the address after the
+        The link contains whatever you tick. It's in the part of the address after the
         <code>#</code>, which browsers never send to a server.
       </p>
 
@@ -148,7 +148,7 @@
           <li class="share-notes">
             <label>
               <input type="checkbox" id="share-notes">
-              <span class="share-label">Notes (not in QR)</span>
+              <span class="share-label">Notes (link only, not the QR code)</span>
               <span class="share-count" id="share-count-notes"></span>
             </label>
           </li>
@@ -181,10 +181,10 @@
        straight in (app.js _offerImport). */ -}}
   <dialog id="import-modal" aria-labelledby="import-modal-title" aria-describedby="import-summary">
     <form method="dialog" class="share-form">
-      <h2 id="import-modal-title">Add what this link carries?</h2>
+      <h2 id="import-modal-title">Add the saved items from this link?</h2>
       <p class="share-intro" id="import-summary"></p>
       <p class="share-intro" id="import-explain">
-        <strong>Merge</strong> keeps yours and adds the link's. <strong>Replace</strong> swaps yours for the link's.
+        <strong>Merge</strong> keeps what you have and adds what's in the link. <strong>Replace</strong> deletes what you have and uses what's in the link.
       </p>
       <div class="share-actions">
         <button type="submit" class="btn-sm" value="cancel">Cancel</button>

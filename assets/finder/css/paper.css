@@ -140,8 +140,7 @@
 .copy-contact-btn:hover {
   border-color: var(--orange);
 }
-/* No custom focus rings: the browser's default is correct in both themes
-   and under forced colours. Only the offset is set, so the ring clears the
+/* The ring itself is the shared accent one (shared/tokens.css). Only the offset is set here, so it clears the
    control's own rounded edge instead of cutting through it. */
 .btn-sm:focus-visible,
 .pref-toggle-btn:focus-visible,
@@ -189,8 +188,8 @@
    The one thing suppressed is the ring on a PROGRAMMATIC focus: #results
    carries tabindex="-1" so the page can move focus there after a render for
    screen readers, and a ring on a focus the user did not ask for reads as a
-   stray outline. Keyboard focus keeps its ring. */
-#results:focus:not(:focus-visible) { outline: none; }
+   stray outline. It cannot be reached with Tab, so it never needs one. */
+#results:focus { outline: none; }
 
 /* Light-theme boxes, one step darker. Card on beige with the palette's own
    values has so little separation that the boxes read as one continuous
